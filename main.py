@@ -45,6 +45,12 @@ def solve_maze(right):
 		
 	if (can_harvest()):
 		harvest()
+		
+# Wait for the main drone to spawn the maze, then solve
+def wait_for_it():
+	while(get_entity_type() != Entities.Hedge):
+		do_a_flip()
+	solve_maze(random() > 0.5)
 	
 	
 # --------------------------------------------------
@@ -107,6 +113,15 @@ if (entityType == Entities.Hedge):
 while True:
 	# first use all Weird_Substance from inventory and collect the gold
 	while (num_items(Items.Weird_Substance) >= needed_substance):
+		# if we plant all drone children before making a maze, it's going to
+		# be easier to find the treasure
+		while (num_drones() < max_drones()):
+			spawn_drone(wait_for_it)
+			move(East)
+			move(North)
+			if (random() > 0.5):
+				move(North)
+		
 		if get_ground_type() != Grounds.Soil:
 			till()
 		plant(Entities.Bush)
