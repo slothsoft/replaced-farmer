@@ -35,7 +35,7 @@ def dino_time():
 	next_y = [measured[1]]
 	apples = [0]
 	detours = []
-	next_detour_at = size
+	next_detour_at = 2 * size - 7
 	
 	target_y = 0
 	apple_catcher_x = 0
@@ -90,7 +90,7 @@ def dino_time():
 		
 		if (not (can_move(North) or can_move(South) or can_move(East) or can_move(West))):
 			# if we are here and cannot move: we are finished with the snake game
-			# change_hat(Hats.Brown_Hat)
+			change_hat(Hats.Brown_Hat)
 			break
 		
 		
@@ -145,7 +145,9 @@ def dino_time():
 		# Add detour if we are too long
 		if (apples[0] >= next_detour_at):
 			detours.append(len(detours))
-			next_detour_at = next_detour_at + size // 2
+			# the first detour should be at around 2 * size, and then every size
+			next_detour_at = next_detour_at + size - 3
 
 
-dino_time()
+while True:
+	dino_time()
