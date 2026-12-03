@@ -1,15 +1,21 @@
 # size = 22x22, so there are 11 elements
 seedCycle = [
-	Entities.Grass,
+	Entities.Carrot,
+	Entities.Carrot,
 	Entities.Carrot,
 	Entities.Carrot,
 	Entities.Pumpkin,
 	Entities.Pumpkin,
+	Entities.Pumpkin,
+	Entities.Pumpkin,
+	Entities.Cactus,
+	Entities.Cactus,
 	Entities.Cactus,
 	Entities.Cactus,
 	Entities.Sunflower,
-	Entities.Bush,
-	Entities.Bush,
+	Entities.Sunflower,
+	Entities.Sunflower,
+	Entities.Sunflower,
 ]
 
 # ---------------------------------------------------------------------
